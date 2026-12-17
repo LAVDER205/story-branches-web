@@ -1,0 +1,13 @@
+{
+  "name": "story-branches-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "check": "node scripts/check.js"
+  }
+}

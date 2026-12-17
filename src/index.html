@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#172623">
+  <title>Развилка — конструктор историй</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div>
+        <p class="eyebrow">Конструктор историй</p>
+        <h1>Развилка<span>.</span></h1>
+      </div>
+      <form id="connection">
+        <label for="server">Адрес сервера</label>
+        <div class="controls">
+          <input id="server" name="server" placeholder="http://127.0.0.1:8080" required>
+          <button type="submit">Подключить</button>
+        </div>
+        <p id="connection-status" role="status">Подключи запущенный API, чтобы сохранять истории.</p>
+      </form>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <aside class="library">
+      <div class="row"><h2>Истории</h2><button id="new" type="button" class="outline">Новая</button></div>
+      <ul id="stories" class="items"></ul>
+      <h2>Заготовки</h2>
+      <ul id="templates" class="items"></ul>
+    </aside>
+    <div class="workspace" id="workspace">
+      <p class="notice" id="notice" role="status" hidden></p>
+      <form id="editor" class="card">
+        <div class="row editor-head">
+          <h2>Редактор</h2>
+          <div class="controls">
+            <button type="button" id="preview" class="outline">Попробовать</button>
+            <button type="submit">Сохранить</button>
+          </div>
+        </div>
+        <label class="field">Название истории<input id="title" maxlength="100" required></label>
+        <label class="field">Стартовая сцена<select id="start" required></select></label>
+        <div class="row scene-head"><h3>Сцены</h3><button type="button" id="add-scene" class="outline">Добавить сцену</button></div>
+        <div id="scenes"></div>
+        <button type="button" id="delete" class="danger" hidden>Удалить историю</button>
+      </form>
+      <section id="player" class="card player" hidden aria-labelledby="player-scene">
+        <div class="row editor-head"><p class="eyebrow" id="player-story"></p><button id="back" class="outline" type="button">К редактору</button></div>
+        <h2 id="player-scene" tabindex="-1"></h2>
+        <p id="player-body"></p>
+        <div id="choices" class="choices"></div>
+        <button id="restart" class="outline" type="button">Начать сначала</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
