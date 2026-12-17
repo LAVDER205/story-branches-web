@@ -42,4 +42,4 @@ npm start
 
 Для Pull Request в `main` выполняются две проверки: **Web tests** и **Source and formatting check**. После push в `main` успешные проверки запускают сборку и публикацию `dist/` в GitHub Pages.
 
-ChatGPT использовался при разработке интерфейса, сюжетов, тестов и CI/CD.
+ChatGPT - использовался при разработке интерфейса, сюжетов, тестов и CI/CD.
